@@ -1,0 +1,48 @@
+{
+  "name": "glow-next-server",
+  "version": "1.0.0",
+  "description": "Glow Network Server",
+  "main": "server.js",
+  "scripts": {
+    "start": "node ./dist/server.js",
+    "dev": "ts-node-dev --respawn --transpile-only src/server.ts",
+    "build": "rm -rf dist && tsc",
+    "lint": "eslint src --ignore-path .eslintignore --ext .ts",
+    "lint:fix": "npx eslint src --fix",
+    "format": "prettier --write \"**/*.{ts,json}\"",
+    "gen:mod": "node scripts/generate-module.js",
+    "upgrade": "bunx --bun ncu -x 'dotenv express' -u && bun install",
+    "push": "git add . && git commit -m 'updated' && git push"
+  },
+  "keywords": [
+    "glow-next",
+    "glow-next-server"
+  ],
+  "author": "Toufiq Hasan Kiron",
+  "license": "ISC",
+  "dependencies": {
+    "argon2": "v0.44.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "ejs": "^3.1.10",
+    "express": "^4.21.2",
+    "http-status": "^2.1.0",
+    "jsonwebtoken": "^9.0.3",
+    "lint-staged": "v16.2.7",
+    "mongoose": "v9.1.3",
+    "zod": "v4.3.5"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
+    "@types/jsonwebtoken": "^9.0.10",
+    "@typescript-eslint/eslint-plugin": "^8.53.0",
+    "@typescript-eslint/parser": "^8.53.0",
+    "colors": "^1.4.0",
+    "eslint": "^9.39.2",
+    "eslint-config-prettier": "v10.1.8",
+    "prettier": "^3.7.4",
+    "ts-node-dev": "^2.0.0",
+    "typescript": "^5.9.3"
+  }
+}
